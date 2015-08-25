@@ -1,3 +1,7 @@
+### Transition to 4.2.0
+
+- PhotoPayHelpViewController.nib resource was renamed to PhotoPayHelpViewController.xib. This allows it to be open with new Xcode versions (Xcode 7)
+
 ### Transition to 4.1.0
 
 - `rotatedImage` property of `PPImageMetadata` no longer exists. Use `image` property instead, it correctly handles rotation.
