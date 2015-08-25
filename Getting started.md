@@ -1,49 +1,22 @@
-## Getting started with BlinkID SDK
+## Getting started with PhotoPay SDK
 
 This Quick Start guide will get you up and performing scanning as quickly as possible. All steps described in this guide are required for the integration.
 
-This guide sets up basic Machine readable travel document (MRTD) and US Driver's license (USDL) scanning functionality. It closely follows the BlinkId-sample app. We highly recommend you try to run the sample app. The sample app should compile and run on your device, and in the iOS Simulator. 
+This guide sets up basic Payment slip scanning functionality for Austrian payslips. For other payslip standards, the only difference is the initialization code and result obtaining code, so we suggest you go through this document anyway, and afterwards proceed to specific recognizer documentation on the bottom of this document.
+
+This guide closely follows the PhotoPay-sample app. We highly recommend you try to run the sample app. The sample app should compile and run on your device, and in the iOS Simulator. 
 
 The source code of the sample app can be used as the reference during the integration.
 
 ### 1. Initial integration steps
 
-#### Using CocoaPods
-
-- Project dependencies to be managed by CocoaPods are specified in a file called `Podfile`. Create this file in the same directory as your Xcode project (`.xcodeproj`) file.
-
-- Copy and paste the following lines into the TextEdit window:  
-
-```ruby
-platform :ios, '6.0'
-pod 'PPBlinkID', '~> 1.0.1'
-```
-
-- Install the dependencies in your project:
-
-```shell 
-$ pod install
-``` 
-
-- From now on, be sure to always open the generated Xcode workspace (`.xcworkspace`) instead of the project file when building your project:
-
-```shell 
-open <YourProjectName>.xcworkspace
-```
-    
-#### Integration without CocoaPods
-
-- [Download](https://github.com/BlinkID/blinkid-ios/archive/master.zip) BlinkID SDK to your filesystem, or clone this git repository. Do that by running:
-
-```shell
-git clone git@github.com:BlinkID/blinkid-ios.git
-```
+- Get access to PhotoPay SDK by contacting our team on [microblink.com](https://microblink.com/). They will give you information on how to download the SDK to your filesystem. Perform the download.
         
 - Copy MicroBlink.embeddedframework to your project folder.
 
 - In your Xcode project, open the Project navigator. Drag the MicroBlink.embeddedframework to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
 
-![Adding MicroBlink.embeddedframework to your project](https://raw.githubusercontent.com/wiki/blinkid/blinkid-ios/Images/01%20-%20Add%20Framework.jpg)
+![Adding MicroBlink.embeddedframework to your project](https://raw.githubusercontent.com/wiki/photopay/photopay-ios/Images/01%20-%20Add%20Framework.jpg)
 
 - Include the additional frameworks and libraries into your project in the "Linked frameworks and libraries" section of your target settings. 
 	
@@ -68,57 +41,53 @@ In files in which you want to use scanning functionality place import directive.
 To initiate the scanning process, first decide where in your app you want to add scanning functionality. Usually, users of the scanning library have a button which, when tapped, starts the scanning process. Initialization code is then placed in touch handler for that button. Here we're listing the initialization code as it looks in a touch handler method.
 
 ```objective-c
-/**
- * Method allocates and initializes the Scanning coordinator object.
- * Coordinator is initialized with settings for scanning
- *
- *  @param error Error object, if scanning isn't supported
- *
- *  @return initialized coordinator
- */
-- (PPCoordinator *)coordinatorWithError:(NSError**)error {
+- (PPCoordinator*)coordinatorWithError:(NSError **)error {
 
-    /** 0. Check if scanning is supported */
-
+    // Check if photopay is supported
     if ([PPCoordinator isScanningUnsupported:error]) {
         return nil;
     }
 
-
-    /** 1. Initialize the Scanning settings */
-
-    // Initialize the scanner settings object. This initialize settings with all default values.
-    PPSettings *settings = [[PPSettings alloc] init];
+    // 1. ******* Instantiate Scanning settings ********/
+    PPSettings* settings = [[PPSettings alloc] init];
 
 
-    /** 2. Setup the license key */
+    // 2. ************* Setup UI Settings **************/
 
-    // Visit www.microblink.com to get the license key for your app
-    settings.licenseSettings.licenseKey = @"6EZH3JXN-CYKHWVII-4EOV34IK-AJMPUV3I-VJKQRYI4-MKDM4QXI-SNQ3V527-VARHA7EY";
+    // Instantiate PhotoPay UI settings. This allows more customization in the initialization process.
+    PPPhotoPayUiSettings* photopayUiSettings = [[PPPhotoPayUiSettings alloc] init];
+    settings.uiSettings = photopayUiSettings;
 
+    // Use german language
+    photopayUiSettings.language = @"de";
 
-    /**
-     * 3. Set up what is being scanned. See detailed guides for specific use cases.
-     * Here's an example for initializing MRTD and USDL scanning
-     */
+    // Help is available so present it just in the first app run
+    photopayUiSettings.helpDisplayMode = PPHelpDisplayModeFirstRun;
 
-    // To specify we want to perform MRTD (machine readable travel document) recognition, initialize the MRTD recognizer settings
-    PPMrtdRecognizerSettings *mrtdRecognizerSettings = [[PPMrtdRecognizerSettings alloc] init];
+    // Use Toast messages
+    photopayUiSettings.presentToast = YES;
 
-    // Add MRTD Recognizer setting to a list of used recognizer settings
-    [settings.scanSettings addRecognizerSettings:mrtdRecognizerSettings];
-
-    // To specify we want to perform USDL (US Driver's license) recognition, initialize the USDL recognizer settings
-    PPUsdlRecognizerSettings *usdlRecognizerSettings = [[PPUsdlRecognizerSettings alloc] init];
-
-    // Add USDL Recognizer setting to a list of used recognizer settings
-    [settings.scanSettings addRecognizerSettings:usdlRecognizerSettings];
+    // Autorotate overlay
+    photopayUiSettings.autorotateOverlay = YES;
 
 
-    /** 4. Initialize the Scanning Coordinator object */
+    // 3. ************* Setup Scan Settings **************/
 
+    // Add recognizer for Austrian payslips
+    [settings.scanSettings addRecognizerSettings:[[PPAusSlipRecognizerSettings alloc] init]];
+
+    // Add QR code recognizer for Austrian payslips
+    [settings.scanSettings addRecognizerSettings:[[PPAusQrRecognizerSettings alloc] init]];
+
+
+    // 4. ************* Setup License Settings **************/
+
+    // Set your license key here. This specific key is for demo purposes only!
+    settings.licenseSettings.licenseKey = @"DBRWHNRH-YLGPHFUJ-Q7TGEPYE-G22L7IFY-2V2E7NTP-DB5I5T2P-WZXRQ6UO-Z5H56WZN";
+
+    // Allocate the recognition coordinator object
     PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
-
+    
     return coordinator;
 }
 
@@ -140,11 +109,12 @@ To initiate the scanning process, first decide where in your app you want to add
         return;
     }
 
-    /** Allocate and present the scanning view controller */
-    UIViewController<PPScanningViewController>* scanningViewController = [coordinator cameraViewControllerWithDelegate:self];
+    // Create camera view controller
+    UIViewController *cameraViewController = [coordinator cameraViewControllerWithDelegate:self];
 
-    /** You can use other presentation methods as well */
-    [self presentViewController:scanningViewController animated:YES completion:nil];
+    // present it
+    cameraViewController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+    [self presentViewController:cameraViewController animated:YES completion:nil];
 }
 ```
 	
@@ -182,15 +152,15 @@ In the previous step, you instantiated `PPScanningViewController` object with a 
     // Collect data from the result
     for (PPRecognizerResult* result in results) {
 
-        if ([result isKindOfClass:[PPMrtdRecognizerResult class]]) {
-            PPMrtdRecognizerResult* mrtdResult = (PPMrtdRecognizerResult*)result;
-            title = @"MRTD";
-            message = [mrtdResult description];
+        if ([result isKindOfClass:[PPAusSlipRecognizerResult class]]) {
+            PPAusSlipRecognizerResult* ausSlipResult = (PPAusSlipRecognizerResult*)result;
+            title = @"Aus slip";
+            message = [ausSlipResult description];
         }
-        if ([result isKindOfClass:[PPUsdlRecognizerResult class]]) {
-            PPUsdlRecognizerResult* usdlResult = (PPUsdlRecognizerResult*)result;
-            title = @"USDL";
-            message = [usdlResult description];
+        if ([result isKindOfClass:[PPAusQrRecognizerResult class]]) {
+            PPAusQrRecognizerResult* ausQrResult = (PPAusQrRecognizerResult*)result;
+            title = @"Aus QR code";
+            message = [ausQrResult description];
         }
     };
 
@@ -214,9 +184,6 @@ For next steps, you will either want to:
 1. Know more about [obtaining scanning results](https://github.com/PhotoPay/photopay-ios/wiki/Obtaining-scanning-results) in general.
 
 2. Jump directly to using different recognizers:
-    - [Using MRTD recognizer](((URL_MRTD_RECOGNIZER))) for scanning Machine readable travel documents like passports, visas and ID cards
-    - [Using USDL recognizer](((URL_USDL_RECOGNIZER))) for scanning and parsing US Driver Licenses
-    - [Using UKDL recognizer](((URL_UKDL_RECOGNIZER))) for scanning UK Driving Licenses
     
 3. Know more about [customizing Camera UI](https://github.com/PhotoPay/photopay-ios/wiki/Customizing-Camera-UI).
 

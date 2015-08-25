@@ -1,8 +1,8 @@
-BlinkID SDK is a delightful component for quick and easy scanning of ID cards, passports and drivers licenses. The SDK is powered with [MicroBlink's](http://www.microblink.com) industry-proven and world leading OCR and barcode scanning technology,
+PhotoPay SDK is a delightful component for quick and easy scanning payment information from various Payment slips. The SDK is powered with [MicroBlink's](http://www.microblink.com) industry-proven and world leading OCR and barcode scanning technology,
 
-BlinkID is a part of family of SDKs developed by [MicroBlink](http://www.microblink.com) for optical text recognition, barcode scanning, ID document scanning and many others. 
+PhotoPay is a part of family of SDKs developed by [MicroBlink](http://www.microblink.com) for optical text recognition, barcode scanning, ID document scanning and many others. 
 
-This wiki contains integration documentation, guides and tips on how to successfully use BlinkID SDK inside your app(s).
+This wiki contains integration documentation, guides and tips on how to successfully use PhotoPay SDK inside your app(s).
 
 In your next steps:
 
@@ -11,18 +11,11 @@ In your next steps:
 2. Know more about [obtaining scanning results](https://github.com/PhotoPay/photopay-ios/wiki/Obtaining-scanning-results) in general.
 
 3. Jump directly to using different recognizers:
-    - [Using MRTD recognizer](((URL_MRTD_RECOGNIZER))) for scanning Machine readable travel documents like passports, visas and ID cards
-    - [Using USDL recognizer](((URL_USDL_RECOGNIZER))) for scanning and parsing US Driver Licenses
-    - [Using UKDL recognizer](((URL_UKDL_RECOGNIZER))) for scanning UK Driving Licenses
     
 4. Know more about [customizing Camera UI](https://github.com/PhotoPay/photopay-ios/wiki/Customizing-Camera-UI).
 
 5. Learn about [Direct Processing API](https://github.com/PhotoPay/photopay-ios/wiki/Direct-processing-API) which you can use to process UIImage objects directly, without using camera management in the SDK.
 
-6. Dive into the [comprehensive documentation](((URL_COCOADOCS))) of all APIs available in PDF417.mobi SDK
+6. If you're upgrading from older SDK versions, check out the [Transition guide](https://github.com/PhotoPay/photopay-ios/wiki/Transition-guide)
 
-7. If you're upgrading from older SDK versions, check out the [Transition guide](https://github.com/PhotoPay/photopay-ios/wiki/Transition-guide)
-
-8. [Generate](https://microblink.com/login?url=/customer/generatedemolicence) a **free demo license key** to start using the SDK in your app (registration required)
-
-For additional help, contact us directly at [help.microblink.com](http://help.microblink.com).
+7. Contact us directly at [help.microblink.com](http://help.microblink.com) for a **free demo license key** to start using the SDK in your ap. Also, direct all your technical questions there.
