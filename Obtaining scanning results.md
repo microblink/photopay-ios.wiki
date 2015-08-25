@@ -16,24 +16,24 @@ When initializing the scanning settings, you also define **what** you want to sc
 To see this in more detail, here's the example from Getting started guide:
 
 ```objective-c
-// To specify we want to perform MRTD (machine readable travel document) recognition, initialize the MRTD recognizer settings
-PPMrtdRecognizerSettings *mrtdRecognizerSettings = [[PPMrtdRecognizerSettings alloc] init];
+// To specify we want to perform Austrian payment slip recognition, initialize the Aus Slip Recognizer Settings
+PPAusSlipRecognizerSettings *ausSlipRecognizerSettings = [[PPAusSlipRecognizerSettings alloc] init];
 
-// Add MRTD Recognizer setting to a list of used recognizer settings
-[settings.scanSettings addRecognizerSettings:mrtdRecognizerSettings];
+// Add Aus Slip Recognizer setting to a list of used recognizer settings
+[settings.scanSettings addRecognizerSettings:ausSlipRecognizerSettings];
 
-// To specify we want to perform USDL (US Driver's license) recognition, initialize the USDL recognizer settings
-PPUsdlRecognizerSettings *usdlRecognizerSettings = [[PPUsdlRecognizerSettings alloc] init];
+// To specify we want to perform Austrian payment QR code recognition, initialize the USDL recognizer settings
+PPAusQrRecognizerSettings *ausQrRecognizerSettings = [[PPAusQrRecognizerSettings alloc] init];
 
-// Add USDL Recognizer setting to a list of used recognizer settings
-[settings.scanSettings addRecognizerSettings:usdlRecognizerSettings];
+// Add Aus QR Recognizer setting to a list of used recognizer settings
+[settings.scanSettings addRecognizerSettings:ausQrRecognizerSettings];
 ```
 
-First we initialized `PPMrtdRecognizerSettings` and `PPUsdlRecognizerSettings` settings objects.
+First we initialized `PPAusSlipRecognizerSettings` and `PPAusQrRecognizerSettings` settings objects.
 
 Different `PPRecognizerSettings` have different customization options. You can use their properties to customize the behaviour to get what you need.
 
-At last, we added both settings to `PPSettings scanSettings` array.  Existence of `PPMrtdRecognizerSettings` in `PPSettings scanSettings` will tell the scanning library it should use `PPMrtdRecognizer` object in the scanning phase. Similarly, existence of `PPUsdlRecognizerSettings` in `PPSettings scanSettings` tells the library to use `PPUsdlRecognizer` object in the scanning phase.
+At last, we added both settings to `PPSettings scanSettings` array.  Existence of `PPAusSlipRecognizerSettings` in `PPSettings scanSettings` will tell the scanning library it should use `PPAusSlipRecognizer` object in the scanning phase. Similarly, existence of `PPAusQrRecognizerSettings` in `PPSettings scanSettings` tells the library to use `PPAusQrRecognizer` object in the scanning phase.
 
 > For each type of object you want to scan on camera images (e.g. PDF417 barcode, US Drivers license, etc..), you need to instantiate the appropriate `PPRecognizerSettings` object. After initialization and setup, you should add `PPRecognizerSettings` to `PPSettings scanSettings`.
 
@@ -73,14 +73,14 @@ Scanning results are passed to a callback method:
 
 Scanning library can output one or more `PPRecognizerResult` objects, all of which are contained in the `NSArray` results. In this callback you are responsible for handling the results.
 
-`PPRecognizerResult` class hierarchy closely follows `PPRecognizerSettings` hierarchy. This means if you initialized the scanning library with `PPMrtdRecognizerSettings` settings object, you will get `PPMrtdRecognizerResult` result object (note the same name prefix). If you used `PPUsdlRecognizerSettings`, you will get `PPUsdlRecognizerResult`, and so on.
+`PPRecognizerResult` class hierarchy closely follows `PPRecognizerSettings` hierarchy. This means if you initialized the scanning library with `PPAusSlipRecognizerSettings` settings object, you will get `PPAusSlipRecognizerResult` result object (note the same name prefix). If you used `PPAusQrRecognizerSettings`, you will get `PPAusQrRecognizerResult`, and so on.
 
 Use the `isKindOfClass:` method to determine the exact type of the results, like in the following example:
 
 ```objective-c
-if ([result isKindOfClass:[PPMrtdRecognizerResult class]]) {
-	PPMrtdRecognizerResult *mrtdRecognizerResult = (PPMrtdRecognizerResult*)result;
-	NSLog(@"Primary ID is: %@", [mrtdRecognizerResult primaryId])
+if ([result isKindOfClass:[PPAusSlipRecognizerResult class]]) {
+	PPAusSlipRecognizerResult *ausSlipRecognizerResult = (PPAusSlipRecognizerResult*)result;
+	NSLog(@"Amount is: %@", [ausSlipRecognizerResult amount])
 }
 ```
 When you know the exact type of the result, use it's properties and methods to collect the information you're interested in.
@@ -93,6 +93,8 @@ MicroBlink's scanning library allows many different Recognizers to be used in th
 
 | Guide                                                                         | RecognizerSettings             | RecognizerResult               |
 |:------------------------------------------------------------------------------|:------------------------------:|:-----------------------------:|
-| [**Scanning MRTD documents**](((URL_MRTD_RECOGNIZER)))                        | PPPdf417RecognizerSettings     | PPPdf417RecognizerResult       |
-| [**Scanning and parsing US drivers licenses**](((URL_USDL_RECOGNIZER)))       | PPUsdlRecognizerSettings       | PPUsdlRecognizerResult         |
-| [**Scanning UK driving licenses**](((URL_UKDL_RECOGNIZER)))                   | PPUkdlRecognizerSettings       | PPUkdlRecognizerResult         |
+| [**Scanning Austrian payments**](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Austria-results)                   | PPAusSlipRecognizerSettings     | PPAusSlipRecognizerResult      |
+|  | PPAusQrRecognizerSettings     | PPAusRecognizerResult      |
+| [**Scanning Dutch Acceptgiros**](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Dutch-results)                     | PPNedSlipRecognizerSettings       | PPNedSlipRecognizerResult         |
+| [**Scanning German payments**](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Germany-results)                       | PPDeQrRecognizerSettings       | PPDeQrRecognizerResult         |
+|                       | PPDeSlipRecognizerSettings       | PPDeSlipRecognizerResult         |

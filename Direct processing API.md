@@ -31,51 +31,56 @@ To initiate the scanning process, first decide where in your app you want to add
  *
  *  @return initialized coordinator
  */
-- (PPCoordinator *)coordinatorWithError:(NSError**)error {
+- (PPCoordinator*)coordinatorWithError:(NSError **)error {
 
-    /** 0. Check if scanning is supported */
-
+    // Check if photopay is supported
     if ([PPCoordinator isScanningUnsupported:error]) {
         return nil;
     }
 
-
-    /** 1. Initialize the Scanning settings */
-
-    // Initialize the scanner settings object. This initialize settings with all default values.
-    PPSettings *settings = [[PPSettings alloc] init];
+    // 1. ******* Instantiate Scanning settings ********/
+    PPSettings* settings = [[PPSettings alloc] init];
 
 
-    /** 2. Setup the license key */
+    // 2. ************* Setup UI Settings **************/
 
-    // Visit www.microblink.com to get the license key for your app
-    settings.licenseSettings.licenseKey = @"Enter license key here";
+    // Instantiate PhotoPay UI settings. This allows more customization in the initialization process.
+    PPPhotoPayUiSettings* photopayUiSettings = [[PPPhotoPayUiSettings alloc] init];
+    settings.uiSettings = photopayUiSettings;
 
+    // Use german language
+    photopayUiSettings.language = @"de";
 
-    /**
-     * 3. Set up what is being scanned. See detailed guides for specific use cases.
-     * Here's an example for initializing MRTD and USDL scanning
-     */
+    // Help is available so present it just in the first app run
+    photopayUiSettings.helpDisplayMode = PPHelpDisplayModeFirstRun;
 
-    // To specify we want to perform MRTD (machine readable travel document) recognition, initialize the MRTD recognizer settings
-    PPMrtdRecognizerSettings *mrtdRecognizerSettings = [[PPMrtdRecognizerSettings alloc] init];
+    // Use Toast messages
+    photopayUiSettings.presentToast = YES;
 
-    // Add MRTD Recognizer setting to a list of used recognizer settings
-    [settings.scanSettings addRecognizerSettings:mrtdRecognizerSettings];
-
-    // To specify we want to perform USDL (US Driver's license) recognition, initialize the USDL recognizer settings
-    PPUsdlRecognizerSettings *usdlRecognizerSettings = [[PPUsdlRecognizerSettings alloc] init];
-
-    // Add USDL Recognizer setting to a list of used recognizer settings
-    [settings.scanSettings addRecognizerSettings:usdlRecognizerSettings];
+    // Autorotate overlay
+    photopayUiSettings.autorotateOverlay = YES;
 
 
-    /** 4. Initialize the Scanning Coordinator object */
+    // 3. ************* Setup Scan Settings **************/
 
+    // Add recognizer for Austrian payslips
+    [settings.scanSettings addRecognizerSettings:[[PPAusSlipRecognizerSettings alloc] init]];
+
+    // Add QR code recognizer for Austrian payslips
+    [settings.scanSettings addRecognizerSettings:[[PPAusQrRecognizerSettings alloc] init]];
+
+
+    // 4. ************* Setup License Settings **************/
+
+    // Set your license key here. This specific key is for demo purposes only!
+    settings.licenseSettings.licenseKey = @"DBRWHNRH-YLGPHFUJ-Q7TGEPYE-G22L7IFY-2V2E7NTP-DB5I5T2P-WZXRQ6UO-Z5H56WZN";
+
+    // Allocate the recognition coordinator object
     PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
-
+    
     return coordinator;
 }
+
 
 - (IBAction)takePhoto:(id)sender {
     NSLog(@"Take photo!");
