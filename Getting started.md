@@ -184,6 +184,11 @@ For next steps, you will either want to:
 1. Know more about [obtaining scanning results](https://github.com/PhotoPay/photopay-ios/wiki/Obtaining-scanning-results) in general.
 
 2. Jump directly to using different recognizers:
+    - [Scanning Austrian payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Austria-results)
+    - [Scanning Dutch Acceptgiros](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Dutch-results)
+    - [Scanning German payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Germany-results)
+    - [Scanning Croatian HUB payslips / barcodes](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Croatia-results)
+    - [Scanning Hungarian payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Hungarian-results)
     
 3. Know more about [customizing Camera UI](https://github.com/PhotoPay/photopay-ios/wiki/Customizing-Camera-UI).
 
