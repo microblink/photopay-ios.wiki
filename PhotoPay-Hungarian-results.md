@@ -1,4 +1,4 @@
-## Dutch payment slip scanning results
+## Hungarian payment slip scanning results
 
 ### Initializing the scanning of Dutch slips
 
