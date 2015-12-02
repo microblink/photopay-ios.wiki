@@ -1,6 +1,6 @@
-## Hungarian payment slip scanning results
+## Dutch payment slip scanning results
 
-### Initializing the scanning of Hungarian slips
+### Initializing the scanning of Dutch slips
 
 To initialize the scanning of Hungarian slips, use the following intialization code:
 
