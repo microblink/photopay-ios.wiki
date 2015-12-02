@@ -12,9 +12,9 @@ The source code of the sample app can be used as the reference during the integr
 
 - Get access to PhotoPay SDK by contacting our team on [microblink.com](https://microblink.com/). They will give you information on how to download the SDK to your filesystem. Perform the download.
         
-- Copy MicroBlink.embeddedframework to your project folder.
+- Copy MicroBlink.framework and MicroBlinkResources.bundle to your project folder.
 
-- In your Xcode project, open the Project navigator. Drag the MicroBlink.embeddedframework to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
+- In your Xcode project, open the Project navigator. Drag the MicroBlink.framework and MicroBlinkResources.bundle to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
 
 ![Adding MicroBlink.embeddedframework to your project](https://raw.githubusercontent.com/wiki/photopay/photopay-ios/Images/01%20-%20Add%20Framework.jpg)
 
@@ -25,6 +25,8 @@ The source code of the sample app can be used as the reference during the integr
 	- AVFoundation.framework
 	- AudioToolbox.framework
 	- CoreMedia.framework
+	- AssetsLibrary.framework
+	- Accelerate.framework
 
 ![Adding Apple frameworks to your project](https://raw.githubusercontent.com/wiki/blinkid/blinkid-ios/Images/02%20-%20Add%20Libraries.jpg)
 	
@@ -72,6 +74,7 @@ To initiate the scanning process, first decide where in your app you want to add
 
 
     // 3. ************* Setup Scan Settings **************/
+    // *** In this sample we setup Austrian recognizers **/
 
     // Add recognizer for Austrian payslips
     [settings.scanSettings addRecognizerSettings:[[PPAusSlipRecognizerSettings alloc] init]];
@@ -184,11 +187,12 @@ For next steps, you will either want to:
 1. Know more about [obtaining scanning results](https://github.com/PhotoPay/photopay-ios/wiki/Obtaining-scanning-results) in general.
 
 2. Jump directly to using different recognizers:
-    - [Scanning Austrian payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Austria-results)
+    - [Scanning Austrian payslips / barcodes](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Austria-results)
     - [Scanning Dutch Acceptgiros](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Dutch-results)
-    - [Scanning German payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Germany-results)
+    - [Scanning German payslips / barcodes](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Germany-results)
     - [Scanning Croatian HUB payslips / barcodes](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Croatia-results)
     - [Scanning Hungarian payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Hungarian-results)
+    - [Scanning Slovenian payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Slovenian-results)
     
 3. Know more about [customizing Camera UI](https://github.com/PhotoPay/photopay-ios/wiki/Customizing-Camera-UI).
 

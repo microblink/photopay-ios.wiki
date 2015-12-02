@@ -1,3 +1,31 @@
+### Transition to 4.4.0
+
+- Remove the old .embeddedframework package completely from your project
+
+- Add new .framework and .bundle package to your project. Verify that Framework search path really contains a path to the .framework folder.
+
+- If necessary, add all required system frameworks and libraries:
+
+	- libc++.dylib
+	- libiconv.dylib
+	- AVFoundation.framework
+	- AudioToolbox.framework
+	- CoreMedia.framework
+	- AssetsLibrary.framework
+	- Accelerate.framework
+
+- If you previously used built-in onboarding (help) screens, since they are moved outside the SDK, you need to re-add it to your project. You can do that by overriding the method :
+
+```objective-c
+- (void)scanningViewControllerWillPresentHelp:(UIViewController<PPScanningViewController> *)scanningViewController
+```
+
+In the implementation, presenting the Onboarding screens. Default implementation which is provided in the Sample app for your country / use case. We recommend you use provided help screens - just drag & drop the classes, storyboard and xcassets files in your project.
+
+### Transition to 4.3.0
+
+- You can now use bitcode = YES in your build settings.
+
 ### Transition to 4.2.0
 
 - PhotoPayHelpViewController.nib resource was renamed to PhotoPayHelpViewController.xib. This allows it to be open with new Xcode versions (Xcode 7)
