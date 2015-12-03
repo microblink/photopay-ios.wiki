@@ -22,34 +22,40 @@ To initialize the scanning of Hungarian slips, use the following intialization c
     PPPhotoPayUiSettings* photopayUiSettings = [[PPPhotoPayUiSettings alloc] init];
     settings.uiSettings = photopayUiSettings;
 
-    // Use german language
-    photopayUiSettings.language = @"en";
-
-    // Help is available so present it just in the first app run
-    photopayUiSettings.helpDisplayMode = PPHelpDisplayModeFirstRun;
-
-    // Use Toast messages
-    photopayUiSettings.presentToast = YES;
-
-    // Autorotate overlay
-    photopayUiSettings.autorotateOverlay = YES;
+    // Use english language for UI texts
+    settings.uiSettings.language = @"en";
 
 
     // 3. ************* Setup Scan Settings **************/
 
-    // Add recognizer for Hungarian payslips
+    // Add recognizer for Dutch payslips
     [settings.scanSettings addRecognizerSettings:[[PPHuSlipRecognizerSettings alloc] init]];
 
 
     // 4. ************* Setup License Settings **************/
 
     // Set your license key here. This specific key is for demo purposes only!
-    settings.licenseSettings.licenseKey = @"DBRWHNRH-YLGPHFUJ-Q7TGEPYE-G22L7IFY-2V2E7NTP-DB5I5T2P-WZXRQ6UO-Z5H56WZN";
+    settings.licenseSettings.licenseKey = @"KKPFVILU-LIGQJN43-NHTQBNSC-JNGWJD7Z-QXRPFDGT-747A5PUX-MY2EV4PT-EKEXTFI6";
 
     // Allocate the recognition coordinator object
     PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
     
     return coordinator;
+}
+
+- (void)showCoordinatorError:(NSError *)error {
+
+    UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"Warning"
+                                                                             message:[error localizedDescription]
+                                                                      preferredStyle:UIAlertControllerStyleAlert];
+
+    UIAlertAction* okAction = [UIAlertAction actionWithTitle:@"OK"
+                                                       style:UIAlertActionStyleDefault
+                                                     handler:nil];
+
+    [alertController addAction:okAction];
+
+    [self presentViewController:alertController animated:YES completion:nil];
 }
 
 - (IBAction)didTapScan:(id)sender {
@@ -58,24 +64,20 @@ To initialize the scanning of Hungarian slips, use the following intialization c
     NSError *error;
     PPCoordinator *coordinator = [self coordinatorWithError:&error];
 
-    /** If scanning isn't supported, present an error */
+    /** If scanning isn't supported, show an error */
     if (coordinator == nil) {
-        NSString *messageString = [error localizedDescription];
-        [[[UIAlertView alloc] initWithTitle:@"Warning"
-                                    message:messageString
-                                   delegate:nil
-                          cancelButtonTitle:@"OK"
-                          otherButtonTitles:nil, nil] show];
-
+        [self showCoordinatorError:error];
         return;
     }
 
-    // Create camera view controller
-    UIViewController *cameraViewController = [coordinator cameraViewControllerWithDelegate:self];
+    /** Allocate and present the scanning view controller */
+    UIViewController<PPScanningViewController>* scanningViewController = [coordinator cameraViewControllerWithDelegate:self];
 
-    // present it
-    cameraViewController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
-    [self presentViewController:cameraViewController animated:YES completion:nil];
+    scanningViewController.autorotate = YES;
+    scanningViewController.supportedOrientations = UIInterfaceOrientationMaskLandscape;
+
+    /** You can use other presentation methods as well */
+    [self presentViewController:scanningViewController animated:YES completion:nil];
 }
 ```
 
@@ -107,14 +109,19 @@ Scanning results for Hungarian payslips are obtained as instances of a class `PP
 
     NSLog(@"Hungarian payment slip results\n");
 
-    NSLog(@"Amount is %@", [huSlipResult amount]);
+    NSLog(@"Amount is %d", (int)[huSlipResult intAmount]);
     NSLog(@"Currency is %@", [huSlipResult currency]);
 
-    NSLog(@"Recipient name is %@", [huSlipResult recipientName]);
-    NSLog(@"Bank code is %@", [huSlipResult bankCode]);
-    NSLog(@"Account number is %@", [huSlipResult accountNumber]);
+    NSLog(@"bankCode is %@", [huSlipResult bankCode]);
+    NSLog(@"accountNumber is %@", [huSlipResult accountNumber]);
 
-    NSLog(@"Payer ID is %@", [huSlipResult payerId]);
+    NSLog(@"payerId is %@", [huSlipResult payerId]);
+    NSLog(@"recipientName is %@", [huSlipResult recipientName]);
+
+    NSLog(@"payerBankCode is %@", [huSlipResult payerBankCode]);
+    NSLog(@"payerAccountNumber is %@", [huSlipResult payerAccountNumber]);
+
+    NSLog(@"Slip ID %d", (int)[huSlipResult slipId]);
 }
 
 ```
