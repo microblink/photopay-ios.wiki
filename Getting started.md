@@ -193,6 +193,8 @@ For next steps, you will either want to:
     - [Scanning Croatian HUB payslips / barcodes](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Croatia-results)
     - [Scanning Hungarian payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Hungarian-results)
     - [Scanning Slovenian payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Slovenian-results)
+    - [Scanning Belgian payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Belgian-results)
+    - [Using MRTD Recognizer for scanning ID documents](https://github.com/PhotoPay/photopay-ios/wiki/Using-MRTD-recognizer)
     
 3. Know more about [customizing Camera UI](https://github.com/PhotoPay/photopay-ios/wiki/Customizing-Camera-UI).
 

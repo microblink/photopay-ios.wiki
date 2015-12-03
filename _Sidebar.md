@@ -8,6 +8,8 @@
     - [Scanning Croatian HUB payslips / barcodes](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Croatia-results)
     - [Scanning Hungarian payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Hungarian-results)
     - [Scanning Slovenian payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Slovenian-results)
+    - [Scanning Belgian payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Belgian-results)
+    - [Using MRTD Recognizer for scanning ID documents](https://github.com/PhotoPay/photopay-ios/wiki/Using-MRTD-recognizer)
 - [Using Direct Processing API](https://github.com/PhotoPay/photopay-ios/wiki/Direct-processing-API)
 - [Customizing Camera UI](https://github.com/PhotoPay/photopay-ios/wiki/Customizing-Camera-UI)
 - [Upgrading from older versions](https://github.com/PhotoPay/photopay-ios/wiki/Transition-guide)
