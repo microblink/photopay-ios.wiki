@@ -1,6 +1,6 @@
-## Dutch payment slip scanning results
+## Hungarian payment slip scanning results
 
-### Initializing the scanning of Dutch slips
+### Initializing the scanning of Hungarian slips
 
 To initialize the scanning of Hungarian slips, use the following intialization code:
 
@@ -28,7 +28,7 @@ To initialize the scanning of Hungarian slips, use the following intialization c
 
     // 3. ************* Setup Scan Settings **************/
 
-    // Add recognizer for Dutch payslips
+    // Add recognizer for Hungarian payslips
     [settings.scanSettings addRecognizerSettings:[[PPHuSlipRecognizerSettings alloc] init]];
 
 
