@@ -16,6 +16,12 @@ In your next steps:
     - [Scanning German payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Germany-results)
     - [Scanning Croatian HUB payslips / barcodes](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Croatia-results)
     - [Scanning Hungarian payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Hungarian-results)
+    - [Scanning Slovenian payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Slovenian-results)
+    - [Scanning Belgian payslips](https://github.com/PhotoPay/photopay-ios/wiki/PhotoPay-Belgian-results)
+    - [Using MRTD Recognizer for scanning ID documents](https://github.com/PhotoPay/photopay-ios/wiki/Using-MRTD-recognizer)
+    - [Using PDF417 Recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-PDF417-recognizer)
+    - [Using BarDecoder Recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-BarDecoder-recognizer)
+    - [Using ZXing Recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-ZXing-recognizer)
     
 4. Know more about [customizing Camera UI](https://github.com/PhotoPay/photopay-ios/wiki/Customizing-Camera-UI).
 
