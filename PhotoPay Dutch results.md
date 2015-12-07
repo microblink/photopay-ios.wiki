@@ -66,7 +66,7 @@ To initialize the scanning of Dutch slips, use the following intialization code:
 }
 ```
 
-### Retrieving results.
+### Retrieving results
 
 Scanning results for Dutch payslips are obtained as instances of a class `PPNedSlipRecognizerResult`. See the header files or sample below for all fields contained in these objects.
 

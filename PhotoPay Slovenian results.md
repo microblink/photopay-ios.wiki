@@ -81,7 +81,7 @@ To initialize the scanning of Austrian slips, use the following intialization co
 }
 ```
 
-### Retrieving results.
+### Retrieving results
 
 Scanning results for Slovenian payslips are obtained as instances of `PPSloSlipRecognizerResult` class. See the header files or sample below for all fields contained in these objects.
 

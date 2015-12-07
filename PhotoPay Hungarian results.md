@@ -81,7 +81,7 @@ To initialize the scanning of Hungarian slips, use the following intialization c
 }
 ```
 
-### Retrieving results.
+### Retrieving results
 
 Scanning results for Hungarian payslips are obtained as instances of a class `PPHuSlipRecognizerResult`. See the header files or sample below for all fields contained in these objects.
 

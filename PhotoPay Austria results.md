@@ -84,7 +84,7 @@ To initialize the scanning of Austrian slips, use the following intialization co
 }
 ```
 
-### Retrieving results.
+### Retrieving results
 
 Scanning results for Austrian payslips are obtained as instances of two possible classes `PPAusSlipRecognizerResult` (if payment slip was scanned), or `PPAusQrRecognizerResult` (if QR code was scanned). See the header files or sample below for all fields contained in these objects.
 
