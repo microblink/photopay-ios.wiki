@@ -5,15 +5,10 @@
 To initialize the scanning of Austrian slips, use the following intialization code:
 
 ```objective-c
-- (PPCoordinator*)createCoordinator {
+- (PPCoordinator*)coordinatorWithError:(NSError **)error {
 
     // Check if photopay is supported
-    NSError *error;
-    if ([PPCoordinator isScanningUnsupported:&error]) {
-        NSString *messageString = [error localizedDescription];
-        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Warning" message:messageString delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil, nil];
-        [alert show];
-
+    if ([PPCoordinator isScanningUnsupported:error]) {
         return nil;
     }
 
@@ -27,32 +22,23 @@ To initialize the scanning of Austrian slips, use the following intialization co
     PPPhotoPayUiSettings* photopayUiSettings = [[PPPhotoPayUiSettings alloc] init];
     settings.uiSettings = photopayUiSettings;
 
-    // Use german language
-    photopayUiSettings.language = @"de";
-
-    // Help is available so present it just in the first app run
-    photopayUiSettings.helpDisplayMode = PPHelpDisplayModeFirstRun;
-
-    // Use Toast messages
-    photopayUiSettings.presentToast = YES;
-
-    // Autorotate overlay
-    photopayUiSettings.autorotateOverlay = YES;
+    // Use english language for UI texts
+    settings.uiSettings.language = @"de";
 
 
     // 3. ************* Setup Scan Settings **************/
 
-    // Add recognizer for Austrian payslips
+    // Add recognizer for Aus slip payslips
     [settings.scanSettings addRecognizerSettings:[[PPAusSlipRecognizerSettings alloc] init]];
 
-    // Add QR code recognizer for Austrian payslips
+    // Add recognizer for Aus payment QR codes
     [settings.scanSettings addRecognizerSettings:[[PPAusQrRecognizerSettings alloc] init]];
 
 
     // 4. ************* Setup License Settings **************/
 
     // Set your license key here. This specific key is for demo purposes only!
-    settings.licenseSettings.licenseKey = @"5KOE-BTSH-67OL-7F3L-KUAE-SK3G-TEN3-7FNP";
+    settings.licenseSettings.licenseKey = @"7KHIDF5P-PRRVZ5EQ-SMDYQF4Q-NRUDZ7O7-NRUDZ7O7-NRUDZ7O7-NRUDZ7J7-76DCOZKC";
 
     // Allocate the recognition coordinator object
     PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
@@ -60,18 +46,41 @@ To initialize the scanning of Austrian slips, use the following intialization co
     return coordinator;
 }
 
+- (void)showCoordinatorError:(NSError *)error {
+
+    UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"Warning"
+                                                                             message:[error localizedDescription]
+                                                                      preferredStyle:UIAlertControllerStyleAlert];
+
+    UIAlertAction* okAction = [UIAlertAction actionWithTitle:@"OK"
+                                                       style:UIAlertActionStyleDefault
+                                                     handler:nil];
+
+    [alertController addAction:okAction];
+
+    [self presentViewController:alertController animated:YES completion:nil];
+}
+
 - (IBAction)didTapScan:(id)sender {
-    PPCoordinator* coordinator = [self createCoordinator];
+
+    /** Instantiate the scanning coordinator */
+    NSError *error;
+    PPCoordinator *coordinator = [self coordinatorWithError:&error];
+
+    /** If scanning isn't supported, show an error */
     if (coordinator == nil) {
+        [self showCoordinatorError:error];
         return;
     }
 
-    // Create camera view controller
-    UIViewController *cameraViewController = [coordinator cameraViewControllerWithDelegate:self];
+    /** Allocate and present the scanning view controller */
+    UIViewController<PPScanningViewController>* scanningViewController = [coordinator cameraViewControllerWithDelegate:self];
 
-    // present it
-    cameraViewController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
-    [self presentViewController:cameraViewController animated:YES completion:nil];
+    scanningViewController.autorotate = YES;
+    scanningViewController.supportedOrientations = UIInterfaceOrientationMaskLandscape;
+
+    /** You can use other presentation methods as well */
+    [self presentViewController:scanningViewController animated:YES completion:nil];
 }
 ```
 
@@ -83,20 +92,25 @@ Scanning results for Austrian payslips are obtained as instances of two possible
 - (void)scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController
               didOutputResults:(NSArray *)results {
 
-    // find the recognition result and process it
+    // Here you process scanning results. Scanning results are given in the array of PPRecognizerResult objects.
 
+    // Collect data from the result
     for (PPRecognizerResult* result in results) {
 
         if ([result isKindOfClass:[PPAusSlipRecognizerResult class]]) {
-            [self processAusSlipRecognizerResult:(PPAusSlipRecognizerResult*)result];
+            PPAusSlipRecognizerResult* ausSlipResult = (PPAusSlipRecognizerResult*)result;
+            [self processAusSlipRecognizerResult:ausSlipResult scanningViewController:scanningViewController];
         }
+
         if ([result isKindOfClass:[PPAusQrRecognizerResult class]]) {
-            [self processAusQrRecognizerResult:(PPAusQrRecognizerResult*)result];
+            PPAusQrRecognizerResult* ausQrResult = (PPAusQrRecognizerResult*)result;
+            [self processAusQrRecognizerResult:ausQrResult scanningViewController:scanningViewController];
         }
     };
 }
 
-- (void)processAusSlipRecognizerResult:(PPAusSlipRecognizerResult*)ausSlipResult {
+- (void)processAusSlipRecognizerResult:(PPAusSlipRecognizerResult*)ausSlipResult
+                scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController {
 
     // Here we log all field in PPAusSlipRecognizerResult object
 
@@ -105,42 +119,81 @@ Scanning results for Austrian payslips are obtained as instances of two possible
     NSLog(@"Amount is %@", [ausSlipResult amount]);
     NSLog(@"Currency is %@", [ausSlipResult currency]);
 
-    NSLog(@"Recipient name is %@", [ausSlipResult recipientName]);
     NSLog(@"IBAN is %@", [ausSlipResult iban]);
-    NSLog(@"Bank code is %@", [ausSlipResult bankCode]);
-    NSLog(@"Account number is %@", [ausSlipResult accountNumber]);
-    NSLog(@"BIC is %@", [ausSlipResult bic]);
-    NSLog(@"Reference number is %@", [ausSlipResult referenceNumber]);
-    NSLog(@"Payment description is %@", [ausSlipResult paymentDescription]);
-    
-    NSLog(@"Customer Data is %@", [ausSlipResult customerData]);
-    NSLog(@"Contract account is %@", [ausSlipResult contractAccount]);
-    NSLog(@"Tax Number is %@", [ausSlipResult taxNumber]);
+    NSLog(@"bankCode is %@", [ausSlipResult bankCode]);
+    NSLog(@"accountNumber is %@", [ausSlipResult accountNumber]);
+    NSLog(@"bic is %@", [ausSlipResult bic]);
 
-    NSLog(@"Document type is %d", (int)[ausSlipResult documentType]);
+    NSLog(@"referenceNumber is %@", [ausSlipResult referenceNumber]);
 
-    NSLog(@"Belegnummer is %@", [ausSlipResult belegNummer]);
-    NSLog(@"Prufziffer is %@", [ausSlipResult prufziffer]);
+    NSLog(@"paymentDescription is %@", [ausSlipResult paymentDescription]);
+
+    NSLog(@"customerData is %@", [ausSlipResult customerData]);
+    NSLog(@"contractAccount is %@", [ausSlipResult contractAccount]);
+    NSLog(@"taxNumber is %@", [ausSlipResult taxNumber]);
+    NSLog(@"documentType is %@", @([ausSlipResult documentType]));
+    NSLog(@"belegNummer is %@", [ausSlipResult belegNummer]);
+    NSLog(@"prufziffer is %@", [ausSlipResult prufziffer]);
+
+    UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"Aus slip"
+                                                                             message:[ausSlipResult description]
+                                                                      preferredStyle:UIAlertControllerStyleAlert];
+
+    // pause scanning until the user presses OK buttom
+    [scanningViewController pauseScanning];
+
+    UIAlertAction* okAction = [UIAlertAction actionWithTitle:@"OK"
+                                                       style:UIAlertActionStyleDefault
+                                                     handler:^(UIAlertAction * _Nonnull action) {
+                                                         // resume scanning when OK is pressed
+                                                         [scanningViewController dismissViewControllerAnimated:YES completion:nil];
+                                                     }];
+
+    [alertController addAction:okAction];
+
+    // present alert on top of scanning view controller
+    [scanningViewController presentViewController:alertController animated:YES completion:nil];
 }
 
-- (void)processAusQrRecognizerResult:(PPAusQrRecognizerResult*)ausQrResult {
+- (void)processAusQrRecognizerResult:(PPAusQrRecognizerResult*)ausQrResult
+              scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController {
 
-    // Here we log all field in PPAusQrRecognizerResult object
+    // Here we log all field in PPAusSlipRecognizerResult object
 
-    NSLog(@"Austrian QR code results\n");
+    NSLog(@"Austrian payment slip results\n");
 
     NSLog(@"Amount is %@", [ausQrResult amount]);
     NSLog(@"Currency is %@", [ausQrResult currency]);
 
-    NSLog(@"Recipient name is %@", [ausQrResult recipientName]);
     NSLog(@"IBAN is %@", [ausQrResult iban]);
-    NSLog(@"Bank code is %@", [ausQrResult bankCode]);
-    NSLog(@"Account number is %@", [ausQrResult accountNumber]);
-    NSLog(@"BIC is %@", [ausQrResult bic]);
-    NSLog(@"Reference number is %@", [ausQrResult referenceNumber]);
-    NSLog(@"Payment description is %@", [ausQrResult paymentDescription]);
+    NSLog(@"bankCode is %@", [ausQrResult bankCode]);
+    NSLog(@"accountNumber is %@", [ausQrResult accountNumber]);
+    NSLog(@"bic is %@", [ausQrResult bic]);
 
-    NSLog(@"Display data is %@", [ausQrResult displayData]);
-    NSLog(@"Purpose code is %@", [ausQrResult purposeCode]);
+    NSLog(@"referenceNumber is %@", [ausQrResult referenceNumber]);
+
+    NSLog(@"paymentDescription is %@", [ausQrResult paymentDescription]);
+
+    NSLog(@"displayData is %@", [ausQrResult displayData]);
+    NSLog(@"purposeCode is %@", [ausQrResult purposeCode]);
+
+    UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"Aus QR code"
+                                                                             message:[ausQrResult description]
+                                                                      preferredStyle:UIAlertControllerStyleAlert];
+
+    // pause scanning until the user presses OK buttom
+    [scanningViewController pauseScanning];
+
+    UIAlertAction* okAction = [UIAlertAction actionWithTitle:@"OK"
+                                                       style:UIAlertActionStyleDefault
+                                                     handler:^(UIAlertAction * _Nonnull action) {
+                                                         // resume scanning when OK is pressed
+                                                         [scanningViewController dismissViewControllerAnimated:YES completion:nil];
+                                                     }];
+
+    [alertController addAction:okAction];
+
+    // present alert on top of scanning view controller
+    [scanningViewController presentViewController:alertController animated:YES completion:nil];
 }
 ```
