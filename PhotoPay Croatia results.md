@@ -5,15 +5,10 @@
 To initialize the scanning of Croatian slips, use the following intialization code:
 
 ```objective-c
-- (PPCoordinator*)createCoordinator {
+- (PPCoordinator*)coordinatorWithError:(NSError **)error {
 
     // Check if photopay is supported
-    NSError *error;
-    if ([PPCoordinator isScanningUnsupported:&error]) {
-        NSString *messageString = [error localizedDescription];
-        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Warning" message:messageString delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil, nil];
-        [alert show];
-
+    if ([PPCoordinator isScanningUnsupported:error]) {
         return nil;
     }
 
@@ -36,9 +31,6 @@ To initialize the scanning of Croatian slips, use the following intialization co
     // Use Toast messages
     photopayUiSettings.presentToast = YES;
 
-    // Autorotate overlay
-    photopayUiSettings.autorotateOverlay = YES;
-
 
     // 3. ************* Setup Scan Settings **************/
 
@@ -59,7 +51,7 @@ To initialize the scanning of Croatian slips, use the following intialization co
 
     // Sanitize PDF417 output to be by the HUB standard
     croPdf417Recognizer.useSanitization = YES;
-    
+
 
     // Add QR code recognizer for Croatian payslips
     PPCroQrRecognizerSettings *croQrRecognizer = [[PPCroQrRecognizerSettings alloc] init];
@@ -72,7 +64,7 @@ To initialize the scanning of Croatian slips, use the following intialization co
     // 4. ************* Setup License Settings **************/
 
     // Set your license key here. This specific key is for demo purposes only!
-    settings.licenseSettings.licenseKey = @"5KOE-BTSH-67OL-7F3L-KUAE-SK3G-TEN3-7FNP";
+    settings.licenseSettings.licenseKey = @"X3YAC5EK-ASNYOJMC-XHD57SP4-NMPZAA5G-37E7Y2Y7-SAB2NX6J-7RVR7EAD-U3P2B7TC";
 
     // Allocate the recognition coordinator object
     PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
@@ -80,24 +72,47 @@ To initialize the scanning of Croatian slips, use the following intialization co
     return coordinator;
 }
 
+- (void)showCoordinatorError:(NSError *)error {
+
+    UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"Warning"
+                                                                             message:[error localizedDescription]
+                                                                      preferredStyle:UIAlertControllerStyleAlert];
+
+    UIAlertAction* okAction = [UIAlertAction actionWithTitle:@"OK"
+                                                       style:UIAlertActionStyleDefault
+                                                     handler:nil];
+
+    [alertController addAction:okAction];
+
+    [self presentViewController:alertController animated:YES completion:nil];
+}
+
 - (IBAction)didTapScan:(id)sender {
-    PPCoordinator* coordinator = [self createCoordinator];
+
+    /** Instantiate the scanning coordinator */
+    NSError *error;
+    PPCoordinator *coordinator = [self coordinatorWithError:&error];
+
+    /** If scanning isn't supported, show an error */
     if (coordinator == nil) {
+        [self showCoordinatorError:error];
         return;
     }
 
-    // Create camera view controller
-    UIViewController *cameraViewController = [coordinator cameraViewControllerWithDelegate:self];
+    /** Allocate and present the scanning view controller */
+    UIViewController<PPScanningViewController>* scanningViewController = [coordinator cameraViewControllerWithDelegate:self];
 
-    // present it
-    cameraViewController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
-    [self presentViewController:cameraViewController animated:YES completion:nil];
+    scanningViewController.autorotate = YES;
+    scanningViewController.supportedOrientations = UIInterfaceOrientationMaskAll;
+
+    /** You can use other presentation methods as well */
+    [self presentViewController:scanningViewController animated:YES completion:nil];
 }
 ```
 
 ### Retrieving results
 
-Scanning results for Austrian payslips are obtained as instances of two possible classes `PPAusSlipRecognizerResult` (if payment slip was scanned), or `PPAusQrRecognizerResult` (if QR code was scanned). See the header files or sample below for all fields contained in these objects.
+Scanning results for Croatian payslips are obtained as instances of three possible classes `PPCroSlipRecognizerResult` (if payment slip was scanned with OCR), `PPCroPdf41RecognizerResult` (if PDF417 code was scanned), or `PPCroQrRecognizerResult` (if QR code was scanned). See the header files or sample below for all fields contained in these objects. For easier implementation, both `PPCroPdf41RecognizerResult` and `PPCroQrRecognizerResult` inherit from `PPCroBarcodeRecognizerResult`, so you just need to distinguish two cases - OCR result from barcode results.
 
 ```objective-c
 - (void)scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController
@@ -108,18 +123,21 @@ Scanning results for Austrian payslips are obtained as instances of two possible
     for (PPRecognizerResult* result in results) {
 
         if ([result isKindOfClass:[PPCroSlipRecognizerResult class]]) {
-            [self processCroSlipRecognizerResult:(PPCroSlipRecognizerResult*)result];
+            [self processCroSlipRecognizerResult:(PPCroSlipRecognizerResult*)result
+                          scanningViewController:scanningViewController];
         }
-        
+
         // this handles both QR code and PDF417 results as they both inherit from PPCroBarcodeRecognizerResult
-        
+
         if ([result isKindOfClass:[PPCroBarcodeRecognizerResult class]]) {
-            [self processCroBarcodeRecognizerResult:(PPCroBarcodeRecognizerResult*)result];
+            [self processCroBarcodeRecognizerResult:(PPCroBarcodeRecognizerResult*)result
+                             scanningViewController:scanningViewController];
         }
     };
 }
 
-- (void)processCroSlipRecognizerResult:(PPCroSlipRecognizerResult*)croSlipResult {
+- (void)processCroSlipRecognizerResult:(PPCroSlipRecognizerResult*)croSlipResult
+                scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController {
 
     // Here we log all fields in PPCroSlipRecognizerResult object
 
@@ -139,9 +157,28 @@ Scanning results for Austrian payslips are obtained as instances of two possible
 
     NSLog(@"Purpose code is %@", [croSlipResult purposeCode]);
     NSLog(@"Payer name is %@", [croSlipResult payerName]);
+
+    UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"Cro slip"
+                                                                             message:[croSlipResult description]
+                                                                      preferredStyle:UIAlertControllerStyleAlert];
+
+    // pause scanning until the user presses OK buttom
+    [scanningViewController pauseScanning];
+
+    UIAlertAction* okAction = [UIAlertAction actionWithTitle:@"OK"
+                                                       style:UIAlertActionStyleDefault
+                                                     handler:^(UIAlertAction * _Nonnull action) {
+                                                         // resume scanning when OK is pressed
+                                                         [scanningViewController dismissViewControllerAnimated:YES completion:nil];
+                                                     }];
+
+    [alertController addAction:okAction];
+
+    // present alert on top of scanning view controller
+    [scanningViewController presentViewController:alertController animated:YES completion:nil];
 }
 
-- (void)processCroBarcodeRecognizerResult:(PPCroBarcodeRecognizerResult*)croBarcodeResult {
+- (void)processCroBarcodeRecognizerResult:(PPCroBarcodeRecognizerResult*)croBarcodeResult scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController {
 
     // Here we log all fields in PPCroBarcodeRecognizerResult object
 
@@ -162,8 +199,26 @@ Scanning results for Austrian payslips are obtained as instances of two possible
     NSLog(@"Due date is %@", [croBarcodeResult dueDate]);
     NSLog(@"Recipient address is %@", [croBarcodeResult recipientAddress]);
     NSLog(@"Detailed address is %@", [croBarcodeResult recipientDetailedAddress]);
-
+    
     NSLog(@"Optional data is %@", [croBarcodeResult optionalData]);
-}
 
+    UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"Cro Barcode"
+                                                                             message:[croBarcodeResult description]
+                                                                      preferredStyle:UIAlertControllerStyleAlert];
+
+    // pause scanning until the user presses OK buttom
+    [scanningViewController pauseScanning];
+
+    UIAlertAction* okAction = [UIAlertAction actionWithTitle:@"OK"
+                                                       style:UIAlertActionStyleDefault
+                                                     handler:^(UIAlertAction * _Nonnull action) {
+                                                         // resume scanning when OK is pressed
+                                                         [scanningViewController dismissViewControllerAnimated:YES completion:nil];
+                                                     }];
+
+    [alertController addAction:okAction];
+
+    // present alert on top of scanning view controller
+    [scanningViewController presentViewController:alertController animated:YES completion:nil];
+}
 ```
