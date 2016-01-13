@@ -1,3 +1,11 @@
+### Transition to 4.5.0
+
+- Remove MicroBlinkResources.bundle and add MicroBlink.bundle.
+
+- If you use `PPMetadataSettings` objects, 
+    - `successfulScanFrame` property replace with `successfulFrame`
+    - `currentVideoFrame` property replace with `currentFrame`
+
 ### Transition to 4.4.0
 
 - Remove the old .embeddedframework package completely from your project

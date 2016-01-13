@@ -20,8 +20,8 @@ The source code of the sample app can be used as the reference during the integr
 
 - Include the additional frameworks and libraries into your project in the "Linked frameworks and libraries" section of your target settings. 
 	
-	- libc++.dylib
-	- libiconv.dylib
+	- libc++.tbd
+	- libiconv.tbd
 	- AVFoundation.framework
 	- AudioToolbox.framework
 	- CoreMedia.framework
