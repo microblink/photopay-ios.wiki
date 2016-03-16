@@ -1,3 +1,18 @@
+### Transition to 4.6.0
+
+- PPOverlayViewController changed the way Overlay Subviews are added to the view hierarchy. Instead of calling `addOverlaySubview:` (which automatically added a view to view hierarachy), you now need to call `registerOverlaySubview:` (which registers subview for scanning events), and manually add subview to view hierarchy using `addSubview:` method. This change gives you more flexibility for adding views and managing autolayout and autoresizing masks. So, replace all calls to (assuming self is a `PPOverlayViewController` instance)
+
+```objective-c
+[self addOverlaySubview:subview];
+```
+
+with 
+```objective-c
+[self registerOverlaySubview:subview];
+[self.view addSubview:subview];
+```
+- Localization Macros MB_LOCALIZED and MB_LOCALIZED_FORMAT can now be overriden in your app to provide completely custom localization mechanisms.
+
 ### Transition to 4.5.1
 
 - No changes
@@ -18,12 +33,13 @@
 
 - If necessary, add all required system frameworks and libraries:
 
-	- libc++.dylib
-	- libiconv.dylib
-	- AVFoundation.framework
-	- AudioToolbox.framework
-	- CoreMedia.framework
-	- AssetsLibrary.framework
+    - libc++.tbd
+    - libiconv.tbd
+    - AVFoundation.framework
+    - AudioToolbox.framework
+    - CoreMedia.framework
+    - AssetsLibrary.framework
+    - Accelerate.framework
 	- Accelerate.framework
 
 - If you previously used built-in onboarding (help) screens, since they are moved outside the SDK, you need to re-add it to your project. You can do that by overriding the method :
