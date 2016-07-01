@@ -1,3 +1,16 @@
+## Transition to 4.6.4
+
+- No changes
+
+## Transition to 4.6.2
+
+- Renamed `PPOcrRecognizerSettings` and `PPOcrRecognizerResult` to `PPBlinkOcrRecognizerSettings` and `PPBlinkOcrRecognizerResult` respectively
+
+- Changed interface of some Detector API methods
+
+- `PPDocumentDecodingInfoEntry` renamed to `PPDecodingInfo`
+- Removed `PPDocumentDecodingInfo`. All occurances need to be replaced with `NSArray<PPDecodingInfo>`
+
 ## Transition to 4.6.1
 
 - If you implement custom camera UI and handle `cameraViewController:didFindLocation:withStatus`, this method was changed to `cameraViewController:didFinishDetectionWithResult:`. `PPDetectorResult` object now contains all information previosusly passed to this method. Simply update the code to use the new method signature. Verify the exact type of the passed detectorResult object, cast it to this class, and use provided getters to obtain all information.
