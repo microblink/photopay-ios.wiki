@@ -14,7 +14,7 @@ The source code of the sample app can be used as the reference during the integr
         
 - Copy MicroBlink.framework and MicroBlinkResources.bundle to your project folder.
 
-- In your Xcode project, open the Project navigator. Drag the MicroBlink.framework and MicroBlinkResources.bundle to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
+- In your Xcode project, open the Project navigator. Drag the MicroBlink.framework and MicroBlink.bundle to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
 
 ![Adding MicroBlink.embeddedframework to your project](https://raw.githubusercontent.com/wiki/photopay/photopay-ios/Images/01%20-%20Add%20Framework.jpg)
 
@@ -43,10 +43,10 @@ In files in which you want to use scanning functionality place import directive.
 To initiate the scanning process, first decide where in your app you want to add scanning functionality. Usually, users of the scanning library have a button which, when tapped, starts the scanning process. Initialization code is then placed in touch handler for that button. Here we're listing the initialization code as it looks in a touch handler method.
 
 ```objective-c
-- (PPCoordinator*)coordinatorWithError:(NSError **)error {
+- (PPCameraCoordinator*)coordinatorWithError:(NSError **)error {
 
     // Check if photopay is supported
-    if ([PPCoordinator isScanningUnsupported:error]) {
+    ([PPCameraCoordinator isScanningUnsupportedForCameraType:PPCameraTypeBack error:error]) {
         return nil;
     }
 
@@ -89,7 +89,7 @@ To initiate the scanning process, first decide where in your app you want to add
     settings.licenseSettings.licenseKey = @"DBRWHNRH-YLGPHFUJ-Q7TGEPYE-G22L7IFY-2V2E7NTP-DB5I5T2P-WZXRQ6UO-Z5H56WZN";
 
     // Allocate the recognition coordinator object
-    PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
+    PPCameraCoordinator *coordinator = [[PPCameraCoordinator alloc] initWithSettings:settings];
     
     return coordinator;
 }
@@ -113,7 +113,7 @@ To initiate the scanning process, first decide where in your app you want to add
     }
 
     // Create camera view controller
-    UIViewController *cameraViewController = [coordinator cameraViewControllerWithDelegate:self];
+    UIViewController *cameraViewController = [PPViewControllerFactory cameraViewControllerWithDelegate:self coordinator:coordinator error:nil];
 
     // present it
     cameraViewController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
@@ -142,7 +142,7 @@ In the previous step, you instantiated `PPScanningViewController` object with a 
 }
 
 - (void)scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController
-              didOutputResults:(NSArray *)results {
+              didOutputResults:(NSArray<PPRecognizerResult *> *)results {
 
     // Here you process scanning results. Scanning results are given in the array of PPRecognizerResult objects.
 

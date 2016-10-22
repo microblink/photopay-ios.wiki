@@ -5,10 +5,10 @@
 To initialize the scanning of Croatian slips, use the following intialization code:
 
 ```objective-c
-- (PPCoordinator*)coordinatorWithError:(NSError **)error {
+- (PPCameraCoordinator*)coordinatorWithError:(NSError **)error {
 
     // Check if photopay is supported
-    if ([PPCoordinator isScanningUnsupported:error]) {
+    if ([PPCameraCoordinator isScanningUnsupportedForCameraType:PPCameraTypeBack error:error]) {
         return nil;
     }
 
@@ -67,7 +67,7 @@ To initialize the scanning of Croatian slips, use the following intialization co
     settings.licenseSettings.licenseKey = @"X3YAC5EK-ASNYOJMC-XHD57SP4-NMPZAA5G-37E7Y2Y7-SAB2NX6J-7RVR7EAD-U3P2B7TC";
 
     // Allocate the recognition coordinator object
-    PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
+    PPCameraCoordinator *coordinator = [[PPCameraCoordinator alloc] initWithSettings:settings];
     
     return coordinator;
 }
@@ -91,7 +91,7 @@ To initialize the scanning of Croatian slips, use the following intialization co
 
     /** Instantiate the scanning coordinator */
     NSError *error;
-    PPCoordinator *coordinator = [self coordinatorWithError:&error];
+    PPCameraCoordinator *coordinator = [self coordinatorWithError:&error];
 
     /** If scanning isn't supported, show an error */
     if (coordinator == nil) {
@@ -100,7 +100,7 @@ To initialize the scanning of Croatian slips, use the following intialization co
     }
 
     /** Allocate and present the scanning view controller */
-    UIViewController<PPScanningViewController>* scanningViewController = [coordinator cameraViewControllerWithDelegate:self];
+    UIViewController<PPScanningViewController>* scanningViewController = [PPViewControllerFactory cameraViewControllerWithDelegate:self overlayViewController:overlayVC coordinator:coordinator error:nil];
 
     scanningViewController.autorotate = YES;
     scanningViewController.supportedOrientations = UIInterfaceOrientationMaskAll;

@@ -1,3 +1,31 @@
+## Transition to 5.2.0
+
+- No changes
+
+## Transition to 5.1.0
+
+- No changes
+
+## Transition to 5.0.3
+
+- No changes
+
+## Transition to 5.0.2
+
+- No changes
+
+## Transition to 5.0.1
+
+- No changes
+
+## Transition to 5.0.0
+
+- `PPCameraCoordinator` now assumes the role of `PPCoordinator`. If you do not use your own camera management or Direct API you can rename all instances of `PPCoordinator` to `PPCameraCoordinator`
+- `PPCoordinator` method `cameraViewControllerWithDelegate:` has been removed. To create `PPScanningViewControllers` you can now use `[PPViewControllerFactory cameraViewControllerWithDelegate: coordinator: error:]`
+- Direct API is now located in `PPCoordinator`. To process image use 'processImage:' method and be sure to set 'PPCoordinatorDelegate' when creating 'PPCoordinator' to recieve scanning results and events. You can se processing image roi and processing orientation on 'PPImage' object.
+- Methods of 'PPOverlayContainerViewController' protocol should now be called after camera view has appeared.
+- Removed PPOcrEngineOptions property from PPRegexOcrParserFactory and PPRawOcrParserFactory. Replaced property with setter method.
+
 ## Transition to 4.6.4
 
 - No changes

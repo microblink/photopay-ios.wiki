@@ -55,7 +55,7 @@ All options for presenting the Scanning view controller are possible. What matte
 Scanning view controller is created using factory method:
 
 ```objective-c
-UIViewController<PPScanningViewController>* scanningViewController = [coordinator cameraViewControllerWithDelegate:self];
+UIViewController<PPScanningViewController>* scanningViewController = [PPViewControllerFactory cameraViewControllerWithDelegate:self coordinator:coordinator error:nil];
 ```
 
 Delegate object set in this call needs to define callback methods which will be notified with different scanning events.
@@ -67,8 +67,8 @@ Delegate object passed to cameraViewControllerWithDelegate: method will be calle
 Scanning results are passed to a callback method:
 
 ```objective-c
-- (void)scanningViewController:(UIViewController<PPScanningViewController>*)scanningViewController
-              didOutputResults:(NSArray*)results; 
+- (void)scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController
+              didOutputResults:(NSArray<PPRecognizerResult *> *)results; 
 ```
 
 Scanning library can output one or more `PPRecognizerResult` objects, all of which are contained in the `NSArray` results. In this callback you are responsible for handling the results.

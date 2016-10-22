@@ -5,11 +5,11 @@
 To initialize the scanning of Dutch slips, use the following intialization code:
 
 ```objective-c
-- (PPCoordinator*)createCoordinator {
+- (PPCameraCoordinator*)createCoordinator {
 
     // Check if photopay is supported
     NSError *error;
-    if ([PPCoordinator isScanningUnsupported:&error]) {
+    if ([PPCameraCoordinator isScanningUnsupportedForCameraType:PPCameraTypeBack error:error]) {
         NSString *messageString = [error localizedDescription];
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Warning" message:messageString delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil, nil];
         [alert show];
@@ -43,19 +43,19 @@ To initialize the scanning of Dutch slips, use the following intialization code:
     settings.licenseSettings.licenseKey = @"DBRWHNRH-YLGPHFUJ-Q7TGEPYE-G22L7IFY-2V2E7NTP-DB5I5T2P-WZXRQ6UO-Z5H56WZN";
 
     // Allocate the recognition coordinator object
-    PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
+    PPCameraCoordinator *coordinator = [[PPCameraCoordinator alloc] initWithSettings:settings];
 
     return coordinator;
 }
 
 - (IBAction)didTapScan:(id)sender {
-    PPCoordinator* coordinator = [self createCoordinator];
+    PPCameraCoordinator* coordinator = [self createCoordinator];
     if (coordinator == nil) {
         return;
     }
 
     // Create camera view controller
-    UIViewController<PPScanningViewController> *cameraViewController = [coordinator cameraViewControllerWithDelegate:self];
+    UIViewController<PPScanningViewController> *cameraViewController = [PPViewControllerFactory cameraViewControllerWithDelegate:self overlayViewController:overlayVC coordinator:coordinator error:nil];
 
     cameraViewController.autorotate = YES;
     cameraViewController.supportedOrientations = UIInterfaceOrientationMaskLandscape;

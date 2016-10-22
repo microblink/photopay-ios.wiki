@@ -5,10 +5,10 @@
 To initialize the scanning of Austrian slips, use the following intialization code:
 
 ```objective-c
-- (PPCoordinator*)coordinatorWithError:(NSError **)error {
+- (PPCameraCoordinator*)coordinatorWithError:(NSError **)error {
 
     // Check if photopay is supported
-    if ([PPCoordinator isScanningUnsupported:error]) {
+    if ([PPCameraCoordinator isScanningUnsupportedForCameraType:PPCameraTypeBack error:error]) {
         return nil;
     }
 
@@ -41,7 +41,7 @@ To initialize the scanning of Austrian slips, use the following intialization co
     settings.licenseSettings.licenseKey = @"RQEKQUVC-JUIUZZFN-M4DQ4ZVS-NJIA3G4W-ADQAKOVM-C7DHMGRR-VV7X4PWZ-FE7WVUKW";
 
     // Allocate the recognition coordinator object
-    PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
+    PPCameraCoordinator *coordinator = [[PPCameraCoordinator alloc] initWithSettings:settings];
     
     return coordinator;
 }
@@ -65,7 +65,7 @@ To initialize the scanning of Austrian slips, use the following intialization co
 
     /** Instantiate the scanning coordinator */
     NSError *error;
-    PPCoordinator *coordinator = [self coordinatorWithError:&error];
+    PPCameraCoordinator *coordinator = [self coordinatorWithError:&error];
 
     /** If scanning isn't supported, show an error */
     if (coordinator == nil) {
@@ -74,7 +74,7 @@ To initialize the scanning of Austrian slips, use the following intialization co
     }
 
     /** Allocate and present the scanning view controller */
-    UIViewController<PPScanningViewController>* scanningViewController = [coordinator cameraViewControllerWithDelegate:self];
+    UIViewController<PPScanningViewController>* scanningViewController = [PPViewControllerFactory cameraViewControllerWithDelegate:self overlayViewController:overlayVC coordinator:coordinator error:nil];
 
     scanningViewController.autorotate = YES;
     scanningViewController.supportedOrientations = UIInterfaceOrientationMaskLandscape;
