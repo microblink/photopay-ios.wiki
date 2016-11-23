@@ -1,3 +1,6 @@
+## Transition to 5.4.1
+- No changes
+
 ## Transition to 5.4.0
 - `PPMrtdRecognizerResult` now returns `NSDate` in methods `dateOfBirth` and `dateOfExpiry`. Previously `NSString` was returned and user had to parse the string to get the date. If you want old behaviour, use methods `rawDateOfBirth` and `rawDateOfExpiry` which will return strings in same format as in previous versions.
 - this also applies for all recognizer results that inherit `PPMrtdRecognizerResult`
