@@ -1,3 +1,6 @@
+## Transition to 5.6.0
+- `PPSingaporeIDRecognizerSettings` does not exists anymore. You should use combination of `PPSingaporeIDBackRecognizerSettings` and `PPSingaporeIDFrontRecognizerSettings` for scanning Singapore ID cards
+
 ## Transition to 5.5.0
 - No changes
 
