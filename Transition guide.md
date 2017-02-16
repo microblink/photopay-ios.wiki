@@ -1,5 +1,10 @@
+## Transition to 5.7.0
+
+- If you're using PPSingaporeIdRecognizer, you should now decide which side of the ID you want to use, and use either PPSingaporeIDBackRecognizer, or PPSingaporeIDFrontRecognizer
+- `PPMobileCouponsOcrParserFactory` changed name to `PPTopUpOcrParserFactory`
+
 ## Transition to 5.6.0
-- `PPSingaporeIDRecognizerSettings` does not exists anymore. You should use combination of `PPSingaporeIDBackRecognizerSettings` and `PPSingaporeIDFrontRecognizerSettings` for scanning Singapore ID cards
+- No changes
 
 ## Transition to 5.5.0
 - No changes
