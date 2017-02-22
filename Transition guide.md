@@ -1,3 +1,8 @@
+## Transition to 5.7.1
+
+- If you used `payerAddress` and `recipientAddress` properties in `PPSloQrCodeRecognizerResult`, those properties are now split into `payerStreet`, `payerPlace`, `recipientStreet` and `recipientPlace`. 
+- If you used `accountNumber` property in `PPSkSlipRecognizerResult`, this property can now be replaced by `iban` property
+
 ## Transition to 5.7.0
 
 - If you're using PPSingaporeIdRecognizer, you should now decide which side of the ID you want to use, and use either PPSingaporeIDBackRecognizer, or PPSingaporeIDFrontRecognizer
