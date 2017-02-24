@@ -1,3 +1,6 @@
+## Transition to 5.7.2
+- No changes
+
 ## Transition to 5.7.1
 
 - If you used `payerAddress` and `recipientAddress` properties in `PPSloQrCodeRecognizerResult`, those properties are now split into `payerStreet`, `payerPlace`, `recipientStreet` and `recipientPlace`. 
