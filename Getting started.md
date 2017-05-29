@@ -12,15 +12,20 @@ The source code of the sample app can be used as the reference during the integr
 
 - Get access to PhotoPay SDK by contacting our team on [microblink.com](https://microblink.com/). They will give you information on how to download the SDK to your filesystem. Perform the download.
         
-- Copy MicroBlink.framework and MicroBlinkResources.bundle to your project folder.
+- Copy MicroBlink.framework and MicroBlink.bundle to your project folder.
 
 - In your Xcode project, open the Project navigator. Drag the MicroBlink.framework and MicroBlink.bundle to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
 
-![Adding MicroBlink.embeddedframework to your project](https://raw.githubusercontent.com/wiki/photopay/photopay-ios/Images/01%20-%20Add%20Framework.jpg)
+![Adding MicroBlink.framework to your project](https://raw.githubusercontent.com/wiki/photopay/photopay-ios/Images/01%20-%20Add%20Framework.jpg)
+
+- Since Microblink.framework is a dynamic framework, you also need to add it to embedded binaries section in General settings of your target.
+
+![Adding MicroBlink.framework to embedded binaries](https://raw.githubusercontent.com/wiki/photopay/photopay-ios/Images/03%20-%20Embed%20Binaries.png)
 
 - Include the additional frameworks and libraries into your project in the "Linked frameworks and libraries" section of your target settings. 
 	
 	- libc++.tbd
+	- libz.tbd
 	- libiconv.tbd
 	- AVFoundation.framework
 	- AudioToolbox.framework
@@ -63,9 +68,6 @@ To initiate the scanning process, first decide where in your app you want to add
     // Use german language
     photopayUiSettings.language = @"de";
 
-    // Help is available so present it just in the first app run
-    photopayUiSettings.helpDisplayMode = PPHelpDisplayModeFirstRun;
-
     // Use Toast messages
     photopayUiSettings.presentToast = YES;
 
@@ -86,7 +88,7 @@ To initiate the scanning process, first decide where in your app you want to add
     // 4. ************* Setup License Settings **************/
 
     // Set your license key here. This specific key is for demo purposes only!
-    settings.licenseSettings.licenseKey = @"DBRWHNRH-YLGPHFUJ-Q7TGEPYE-G22L7IFY-2V2E7NTP-DB5I5T2P-WZXRQ6UO-Z5H56WZN";
+    settings.licenseSettings.licenseKey = @"<your license key here>";
 
     // Allocate the recognition coordinator object
     PPCameraCoordinator *coordinator = [[PPCameraCoordinator alloc] initWithSettings:settings];
