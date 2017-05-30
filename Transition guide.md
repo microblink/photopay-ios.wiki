@@ -1,3 +1,6 @@
+## Transition to 5.9.1
+- No changes
+
 ## Transition to 5.9.0
 
 - Since Microblink.framework is a dynamic framework, you also need to **add it to embedded binaries section in General settings of your target.**
