@@ -1,3 +1,6 @@
+## Transition to 5.9.2
+- No changes
+
 ## Transition to 5.9.1
 - No changes
 
