@@ -1,3 +1,6 @@
+## Transition to 5.9.4
+- `extractAddress` property in `PPSlovakIDBackRecognizerSettings` is now removed since previously wasn't use
+
 ## Transition to 5.9.3
 - `PPAztecRecognizerResult` and `PPAztecRecognizerSettings` are now deprecated. Use `PPBarcodeRecognizerResult` and `PPBarcodeRecognizerSettings`
 - `PPBarDecoderRecognizerResult` and `PPBarDecoderRecognizerSettings` are now deprecated. Use `PPBarcodeRecognizerResult` and `PPBarcodeRecognizerSettings`
