@@ -1,3 +1,7 @@
+## Transition to 5.10.0
+- `PPBlinkOcrRecognizerResult` and `PPBlinkOcrRecognizerSettings` are now deprecated. Use `PPDetectorRecognizerResult` and `PPDetectorRecognizerSettings` for templating or `PPBlinkInputRecognizerResult` and `PPBlinkInputRecognizerSettings` for segment scan
+- `PPSerbianPdf417RecognizerResult` and `PPSerbianPdf417RecognizerSettings` are renamed to `PPSerbianBarcodeRecognizerResult` and `PPSerbianBarcodeRecognizerSettings`
+
 ## Transition to 5.9.4
 - `extractAddress` property in `PPSlovakIDBackRecognizerSettings` is now removed since previously wasn't use
 
