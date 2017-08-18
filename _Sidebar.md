@@ -17,7 +17,7 @@
     - [Using Barcode Recognizer](https://github.com/PDF417/pdf417-ios/wiki/Using-Barcode-recognizer)
     - [Using Templating API](https://github.com/PhotoPay/photopay-ios/wiki/Using-Templating-API)	
     - [Using Detector Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-Detector-recognizer)
-    - [Using BlinkInput OCR Recognizer](https://github.com/PhotoPay/photopay-ios/wiki/Using-OCR-recognizer)
+    - [Using BlinkInput OCR Recognizer](https://github.com/BlinkID/blinkid-ios/wiki/Using-OCR-recognizer)
     - [Troubleshoot](https://github.com/PhotoPay/photopay-ios/wiki/Troubleshoot)
 - [Using Direct Processing API](https://github.com/PhotoPay/photopay-ios/wiki/Direct-processing-API)
 - [Customizing Camera UI](https://github.com/PhotoPay/photopay-ios/wiki/Customizing-Camera-UI)

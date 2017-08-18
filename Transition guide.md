@@ -1,19 +1,28 @@
+## Transition to 5.10.1
+
+- There is no more option in PPUsdlRecognizerSettings to scan 1D barcodes. Previously this setting did nothing - it's OK to just delete the setter call if you use it.
+
 ## Transition to 5.10.0
+
 - `PPBlinkOcrRecognizerResult` and `PPBlinkOcrRecognizerSettings` are now deprecated. Use `PPDetectorRecognizerResult` and `PPDetectorRecognizerSettings` for templating or `PPBlinkInputRecognizerResult` and `PPBlinkInputRecognizerSettings` for segment scan
 - `PPSerbianPdf417RecognizerResult` and `PPSerbianPdf417RecognizerSettings` are renamed to `PPSerbianBarcodeRecognizerResult` and `PPSerbianBarcodeRecognizerSettings`
 
 ## Transition to 5.9.4
+
 - `extractAddress` property in `PPSlovakIDBackRecognizerSettings` is now removed since previously wasn't use
 
 ## Transition to 5.9.3
+
 - `PPAztecRecognizerResult` and `PPAztecRecognizerSettings` are now deprecated. Use `PPBarcodeRecognizerResult` and `PPBarcodeRecognizerSettings`
 - `PPBarDecoderRecognizerResult` and `PPBarDecoderRecognizerSettings` are now deprecated. Use `PPBarcodeRecognizerResult` and `PPBarcodeRecognizerSettings`
 - `PPZXingRecognizerResult` and `PPZXingRecognizerSettings` are now deprecated. Use `PPBarcodeRecognizerResult` and `PPBarcodeRecognizerSettings`
 
 ## Transition to 5.9.2
+
 - No changes
 
 ## Transition to 5.9.1
+
 - No changes
 
 ## Transition to 5.9.0
@@ -66,9 +75,11 @@ done
     - one for front side of the old ID (PPGermanOldIDRecognizer)
 
 ## Transition to 5.8.0
+
 - No changes
 
 ## Transition to 5.7.2
+
 - No changes
 
 ## Transition to 5.7.1
@@ -82,12 +93,15 @@ done
 - `PPMobileCouponsOcrParserFactory` changed name to `PPTopUpOcrParserFactory`
 
 ## Transition to 5.6.0
+
 - No changes
 
 ## Transition to 5.5.0
+
 - No changes
 
 ## Transition to 5.4.1
+
 - No changes
 
 ## Transition to 5.4.0
