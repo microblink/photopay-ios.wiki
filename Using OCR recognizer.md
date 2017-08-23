@@ -1,25 +1,29 @@
-> BlinkInput recognizer is responsible for generic OCR on images. Generic OCR is achieved though use of OcrParser objects - objects which parse pieces of information from OCR results.
+> OCR recognizer is responsible for generic OCR on images. Generic OCR is achieved though use of OcrParser objects - objects which parse pieces of information from OCR results.
 
-Here we explain how to use OCR recognizer, it's settings class `PPBlinkInputRecognizerSettings`, and result class `PPBlinkInputRecognizerResult` to obtain raw OCR results, together with parsed OCR results.
+If you completed [Obtaining scanning results](https://github.com/PhotoPay/photopay-ios/wiki/Obtaining-scanning-results) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.
 
-### Initializing the scanner for BlinkInput
+Here we explain how to use OCR recognizer, it's settings class `PPBlinkOcrRecognizerSettings`, and result class `PPBlinkOcrRecognizerResult` to obtain raw OCR results, together with parsed OCR results.
 
-To initialize OCR scanning use `PPBlinkInputRecognizerSettings` recognizer settings. As always, you need to add `PPBlinkInputRecognizerSettings` object to `settings.scanSettings`.
+Back to ["Getting started" guide](https://github.com/PhotoPay/photopay-ios/wiki/Getting-started).
+
+### Initializing the scanner for OCR
+
+To initialize OCR scanning use `PPBlinkOcrRecognizerSettings` recognizer settings. As always, you need to add `PPBlinkOcrRecognizerSettings` object to `settings.scanSettings`.
 
 ```objective-c
 // 1. To specify we want to perform OCR recognition, initialize the OCR recognizer settings
-PPBlinkInputRecognizerSettings *blinkInputRecognizerSettings = [[PPBlinkInputRecognizerSettings alloc] init];
+PPBlinkOcrRecognizerSettings *ocrRecognizerSettings = [[PPBlinkOcrRecognizerSettings alloc] init];
 
 // 2. Add at least one OCR Parser
-[blinkInputRecognizerSettings addOcrParser:[[PPRawOcrParserFactory alloc] init] name:@"Raw ocr"];
+[ocrRecognizerSettings addOcrParser:[[PPRawOcrParserFactory alloc] init] name:@"Raw ocr"];
 
 // 3. Add the recognizer setting to a list of used recognizer
-[settings.scanSettings addRecognizerSettings:blinkInputRecognizerSettings];
+[settings.scanSettings addRecognizerSettings:ocrRecognizerSettings];
 ```
 
 ### Obtaining OCR scanning results
 
-After initializing the library and presenting the scanning view controller, scanning results will be passed to the `scanningViewController:didOutputResults:` method. This method will receive an array of `PPRecognizerResult` object. Specifically, OCR scanning results will be of type `PPBlinkInputRecognizerResult`.
+After initializing the library and presenting the scanning view controller, scanning results will be passed to the `scanningViewController:didOutputResults:` method. This method will receive an array of `PPRecognizerResult` object. Specifically, OCR scanning results will be of type `PPBlinkOcrRecognizerResult`.
 
 To obtain the OCR result use the following code. 
 
@@ -32,7 +36,7 @@ To obtain the OCR result use the following code.
 
     for (PPRecognizerResult *result in results) {
         if ([result isKindOfClass:[PPOcrRecognizerResult class]]) {
-            PPBlinkInputRecognizerResult* blinkInputRecognizerResult = (PPBlinkInputRecognizerResult*)result;
+            PPBlinkOcrRecognizerResult* ocrRecognizerResult = (PPBlinkOcrRecognizerResult*)result;
             // process ocr recognizer result
         }
     };
@@ -43,23 +47,23 @@ To obtain the OCR result use the following code.
 
 Parsers are the most important feature the OCR engine and they are make reading and extracting data out of OCR results extremely simple. Using Parsers allows you to use OCR engine without the need to implement complex postprocessing algorithms, and at the same time to use additional error-reducing methods in the Parser algorithms.
 
-To add OCR parsers, use the method `addOcrParser:` on `PPBlinkInputRecognizerSettings` instance. For example, to add Raw OCR Parser, use:
+To add OCR parsers, use the method `addOcrParser:` on `PPBlinkOcrRecognizerSettings` instance. For example, to add Raw OCR Parser, use:
 
 ```objective-c
-[blinkInputRecognizerSettings addOcrParser:[[PPRawOcrParserFactory alloc] init] name:@"Raw ocr"];
+[ocrRecognizerSettings addOcrParser:[[PPRawOcrParserFactory alloc] init] name:@"Raw ocr"];
 ```
 
 Each Ocr Parser is identified with a `PPOcrParserFactory` object responsible for creating the parser, and an unique name which you can define yourself. 
 
 > Parsers allow you to simply access data written in the OCR results. Important: if you need raw OCR results, use PPRawOcrParserFactory. 
 
-To collect Parser results from `PPBlinkInputRecognizerResult` object, use the following code:
+To collect Parser results from `PPBlinkOcrRecognizerResult` object, use the following code:
 
 ```objective-c
-PPOcrRecognizerResult* blinkInputRecognizerResult = (PPOcrRecognizerResult*)result;
+PPOcrRecognizerResult* ocrRecognizerResult = (PPOcrRecognizerResult*)result;
 
 // The name has to be the same as given in the PPOcrRecognizerSettings initialization
-NSLog(@"Raw ocr: %@", [blinkInputRecognizerResult parsedResultForName:@"Raw ocr"]);
+NSLog(@"Raw ocr: %@", [ocrRecognizerResult parsedResultForName:@"Raw ocr"]);
 ```
 
 Available `PPOcrParserFactory` subclasses are listed in the following table.
@@ -87,16 +91,16 @@ To do that, use the following code:
 
 ```objective-c
 // To specify we want to perform OCR recognition, initialize the OCR recognizer settings
-PPBlinkInputRecognizerSettings *blinkInputRecognizerSettings = [[PPBlinkInputRecognizerSettings alloc] init];
+PPBlinkOcrRecognizerSettings *ocrRecognizerSettings = [[PPBlinkOcrRecognizerSettings alloc] init];
 
 // We want raw OCR parsing
-[blinkInputRecognizerSettings addOcrParser:[[PPRawOcrParserFactory alloc] init] name:@"Raw OCR" group:@"Raw OCR group"];
+[ocrRecognizerSettings addOcrParser:[[PPRawOcrParserFactory alloc] init] name:@"Raw OCR" group:@"Raw OCR group"];
 
 // We want to parse prices from raw OCR result as well
-[blinkInputRecognizerSettings addOcrParser:[[PPPriceOcrParserFactory alloc] init] name:@"Price" group:@"Price group"];
+[ocrRecognizerSettings addOcrParser:[[PPPriceOcrParserFactory alloc] init] name:@"Price" group:@"Price group"];
 
 // Add the recognizer setting to a list of used recognizer
-[settings.scanSettings addRecognizerSettings:blinkInputRecognizerSettings];
+[settings.scanSettings addRecognizerSettings:ocrRecognizerSettings];
 ```
 
 > By default, when parser group is not specified, parsers are added in in default group with name "defaultParserGroup"
@@ -104,7 +108,7 @@ PPBlinkInputRecognizerSettings *blinkInputRecognizerSettings = [[PPBlinkInputRec
 You can obtain Parser results from different groups using the following code:
 
 ```objective-c
-PPBlinkInputRecognizerResult* ocrRecognizerResult = (PPBlinkInputRecognizerResult*)result;
+PPBlinkOcrRecognizerResult* ocrRecognizerResult = (PPBlinkOcrRecognizerResult*)result;
 
 // The name and groups have to be the same as given in the PPOcrRecognizerSettings initialization
 NSLog(@"Raw ocr: %@", [ocrRecognizerResult parsedResultForName:@"Raw OCR" parserGroup:@"Raw OCR group"]);

@@ -1,3 +1,7 @@
+## Transition to 5.10.2
+
+- No changes
+
 ## Transition to 5.10.1
 
 - There is no more option in PPUsdlRecognizerSettings to scan 1D barcodes. Previously this setting did nothing - it's OK to just delete the setter call if you use it.
