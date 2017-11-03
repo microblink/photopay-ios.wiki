@@ -1,3 +1,7 @@
+## Transition to 5.11.0
+
+- `PPDocumentDetectorResult` does not contain information about screen orientation any more
+
 ## Transition to 5.10.2
 
 - No changes
