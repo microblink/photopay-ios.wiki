@@ -1,3 +1,7 @@
+## Transition to 5.12.0
+
+- Removed `imageDPI` property on `PPTemplatingRecognizerSettings`  
+
 ## Transition to 5.11.0
 
 - `PPDocumentDetectorResult` does not contain information about screen orientation any more
