@@ -1,3 +1,7 @@
+## Transition to 5.12.1
+
+- No changes
+
 ## Transition to 5.12.0
 
 - Removed `imageDPI` property on `PPTemplatingRecognizerSettings`  
