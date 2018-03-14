@@ -1,3 +1,7 @@
+## Transition to 5.13.0
+
+- Renamed `PPMyKadRecognizerSettings` and `PPMyKadRecognizerResult` to `PPMyKadFrontRecognizerSettings` and `PPMyKadFrontRecognizerResult`
+
 ## Transition to 5.12.1
 
 - No changes
