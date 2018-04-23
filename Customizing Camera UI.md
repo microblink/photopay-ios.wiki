@@ -1,4 +1,4 @@
-This documents describes how to customize the UI of the camera screen.
+This document describes how to customize the UI of the camera screen.
 
 Note: PhotoPay SDK comes with default camera UI which is specifically implemented and tweaked for the best user experience, as well as for best scanning results. Think carefully before deciding to implement Custom UI, consult this documentation to get the idea which features are supported, and [contact MicroBlink support](http://help.microblink.com) for any questions.
 
